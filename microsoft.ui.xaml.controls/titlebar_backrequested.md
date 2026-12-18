@@ -20,7 +20,7 @@ When you use the [TitleBar](titlebar.md) control with a [NavigationView](navigat
 We recommend that you:
 
 - Hide the back button in the `NavigationView` control. `<NavigationView IsBackButtonVisible="Collapsed">`
-- Show the back button in the `TitleBar` control. `<TitleBar IsBackButtonVisible="True">`
+- Show the back button in the `TitleBar` control only when back navigation is possible. `<TitleBar IsBackButtonVisible="{x:Bind RootFrame.CanGoBack, Mode=OneWay}">`
 - Handle this event to navigate back.
 
 ## -see-also
@@ -38,8 +38,7 @@ We recommend that you:
         <RowDefinition Height="*" />
     </Grid.RowDefinitions>
     <TitleBar Title="My App"
-              IsBackButtonVisible="True"
-              IsBackButtonEnabled="{x:Bind RootFrame.CanGoBack, Mode=OneWay}"
+              IsBackButtonVisible="{x:Bind RootFrame.CanGoBack, Mode=OneWay}"
               BackRequested="TitleBar_BackRequested">
     </TitleBar>
 
